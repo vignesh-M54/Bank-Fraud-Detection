@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Bank Fraud Detection System</h1>
+        <form action="/predict" method="post">
+            <label>User ID:</label>
+            <input type="number" name="user_id" required>
+
+            <label>Transaction Amount:</label>
+            <input type="number" name="amount" step="0.01" required>
+
+            <label>Location:</label>
+            <select name="location" required>
+                <option value="New York">New York</option>
+                <option value="London">London</option>
+                <option value="Tokyo">Tokyo</option>
+                <option value="Delhi">Delhi</option>
+            </select>
+
+            <label>Transaction Type:</label>
+            <select name="transaction_type" required>
+                <option value="Online">Online</option>
+                <option value="ATM">ATM</option>
+                <option value="POS">POS</option>
+            </select>
+
+            <button type="submit">Check Transaction</button>
+        </form>
+
+        {% if prediction_text %}
+            <h3>{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
